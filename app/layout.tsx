@@ -102,7 +102,7 @@ export default function RootLayout({
           src="https://www.googletagmanager.com/gtag/js?id=G-8X0PEDFDVY"
           strategy="afterInteractive"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){window.dataLayer.push(arguments);}
