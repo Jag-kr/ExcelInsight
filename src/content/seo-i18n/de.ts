@@ -11,6 +11,9 @@ export const deSeoUi = {
   frequentlyAskedQuestions: 'Häufig gestellte Fragen',
   relatedTools: 'Ähnliche Tools',
   uploadSpreadsheetFree: 'Tabelle hochladen – kostenlos',
+  trySampleData: 'Mit HR-Beispieldaten testen',
+  downloadSampleFile: 'HR-Beispieldatei herunterladen (CSV)',
+  hrSampleNote: 'Das Beispiel ist eine erfundene Liste von 180 Beschäftigten mit Abteilung, Standort, Karrierestufe, Geschlecht, Angebots-, Eintritts- und Austrittsdatum, Status, Gehalt und Betriebszugehörigkeit.',
   feature: 'Funktion',
   comparisons: 'Vergleiche',
 };

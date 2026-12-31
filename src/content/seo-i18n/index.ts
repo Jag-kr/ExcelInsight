@@ -35,6 +35,9 @@ export interface SeoPageUiStrings {
   frequentlyAskedQuestions: string;
   relatedTools: string;
   uploadSpreadsheetFree: string;
+  trySampleData: string;
+  downloadSampleFile: string;
+  hrSampleNote: string;
   feature: string;
   comparisons: string;
 }
@@ -53,6 +56,9 @@ export const enSeoUi: SeoPageUiStrings = {
   frequentlyAskedQuestions: 'Frequently asked questions',
   relatedTools: 'Related tools',
   uploadSpreadsheetFree: 'Upload your spreadsheet \u2014 free',
+  trySampleData: 'Try it with sample HR data',
+  downloadSampleFile: 'Download sample HR file (CSV)',
+  hrSampleNote: 'The sample is a made-up list of 180 employees with department, location, job level, gender, offer, hire and exit dates, status, salary and tenure.',
   feature: 'Feature',
   comparisons: 'Comparisons',
 };

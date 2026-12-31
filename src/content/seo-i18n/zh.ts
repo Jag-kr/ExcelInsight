@@ -10,6 +10,9 @@ export const zhSeoUi = {
   frequentlyAskedQuestions: '常见问题',
   relatedTools: '相关工具',
   uploadSpreadsheetFree: '上传您的电子表格 — 免费',
+  trySampleData: '使用HR示例数据试用',
+  downloadSampleFile: '下载HR示例文件（CSV）',
+  hrSampleNote: '示例是一份虚构的180名员工名单，包含部门、地点、职级、性别、录用通知日期、入职日期、离职日期、在职状态、薪资和司龄。',
   feature: '功能',
   comparisons: '产品对比',
 };

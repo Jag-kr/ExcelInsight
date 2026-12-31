@@ -75,6 +75,7 @@ export default function Index() {
     ephemeral?: boolean;
     /** Date columns repaired at load; the dashboard announces them. */
     notes?: DateNote[];
+    board?: "hr";
   } | null>(null);
 
   useEffect(() => {
@@ -127,12 +128,27 @@ export default function Index() {
     });
   }, []);
 
-  // `/?sample=1` is how /example/ hands this dataset to the live tool.
+  // Parsed through the upload path's reader, so the demo behaves exactly like a
+  // visitor dropping the downloaded file.
+  const loadHrSample = useCallback(async () => {
+    const [XLSX, { readFirstSheet }, res] = await Promise.all([
+      import("xlsx"),
+      import("@/lib/data-analyzer"),
+      fetch("/sample-hr-data.csv"),
+    ]);
+    if (!res.ok) return;
+    const { rows, notes } = readFirstSheet(XLSX, new Uint8Array(await res.arrayBuffer()), true);
+    trackEvent("sample_data_loaded", { source: "hr" });
+    setUpload({ data: rows, fileName: "sample-hr-data.csv", notes, ephemeral: true, board: "hr" });
+  }, []);
+
+  // `/?sample=1` is how /example/ hands this dataset to the live tool;
+  // `/?sample=hr` is the HR template page's demo.
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("sample") === "1") {
-      void loadSample("query");
-    }
-  }, [loadSample]);
+    const sample = new URLSearchParams(window.location.search).get("sample");
+    if (sample === "1") void loadSample("query");
+    if (sample === "hr") void loadHrSample();
+  }, [loadSample, loadHrSample]);
 
   // `mounted` gates only the restore path: the server renders the landing page,
   // so the first client paint has to as well. A fresh upload can only happen

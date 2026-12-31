@@ -11,6 +11,9 @@ export const frSeoUi = {
   frequentlyAskedQuestions: 'Questions fréquemment posées',
   relatedTools: 'Outils associés',
   uploadSpreadsheetFree: 'Importez votre tableur — gratuit',
+  trySampleData: 'Essayer avec des données RH d’exemple',
+  downloadSampleFile: 'Télécharger le fichier RH d’exemple (CSV)',
+  hrSampleNote: 'L’exemple est une liste fictive de 180 employés avec service, site, niveau, genre, dates d’offre, d’embauche et de départ, statut, salaire et ancienneté.',
   feature: 'Fonctionnalité',
   comparisons: 'Comparaisons',
 };
