@@ -29,6 +29,10 @@ travels. **A new property that could carry user content does not go in.**
 `@vercel/analytics` — already a dependency and already mounted in `app/layout.tsx`. No
 new SDK, no separate consent flow.
 
+The wrapper also forwards each event to GA4 through `window.gtag` (defined in
+`app/layout.tsx`). There `source` is sent as `trigger`, because GA4 reads `source` as the
+traffic source.
+
 ## The typed wrapper
 
 [`src/lib/analytics.ts`](../../src/lib/analytics.ts) — a discriminated union defines

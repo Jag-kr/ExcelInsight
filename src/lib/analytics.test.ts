@@ -8,6 +8,7 @@ import { trackEvent, getFileExt } from './analytics';
 const trackMock = vi.mocked(track);
 
 beforeEach(() => {
+  vi.stubGlobal('window', {});
   trackMock.mockClear();
 });
 
@@ -25,6 +26,15 @@ describe('trackEvent', () => {
   it('forwards failure-status events unchanged', () => {
     trackEvent('export_pdf', { status: 'failed', chartCount: 2, tableCount: 0, insightCount: 1 });
     expect(trackMock).toHaveBeenCalledWith('export_pdf', { status: 'failed', chartCount: 2, tableCount: 0, insightCount: 1 });
+  });
+});
+
+describe('trackEvent GA4 forwarding', () => {
+  it('sends the event to gtag, renaming the reserved `source` param', () => {
+    const gtag = vi.fn();
+    vi.stubGlobal('window', { gtag });
+    trackEvent('chart_added', { source: 'manual' });
+    expect(gtag).toHaveBeenCalledWith('event', 'chart_added', { trigger: 'manual' });
   });
 });
 

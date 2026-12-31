@@ -15,6 +15,13 @@ export function trackEvent<N extends AnalyticsEvent['name']>(
   props: Extract<AnalyticsEvent, { name: N }>['props']
 ): void {
   vercelTrack(name, props);
+  // GA4 treats a `source` param as the traffic source, so it is sent as `trigger`.
+  const { source, ...params } = props as Record<string, unknown>;
+  (window as { gtag?: (...args: unknown[]) => void }).gtag?.(
+    'event',
+    name,
+    source === undefined ? params : { ...params, trigger: source }
+  );
 }
 
 export function getFileExt(filename: string): string {
