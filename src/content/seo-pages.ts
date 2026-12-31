@@ -22,6 +22,16 @@ export interface ComparisonRow {
   competitor: string;
 }
 
+/** A worked example on real sample figures. English only, like the comparison table. */
+export interface SeoExample {
+  heading: string;
+  intro: string;
+  image: { src: string; alt: string }; // 1280×806 screenshot of the sample in the app
+  table: { head: string[]; rows: string[][] };
+  notes: { heading: string; items: string[] }[];
+  link: { href: string; label: string };
+}
+
 export interface SeoPage {
   slug: string;
   category: SeoCategory;
@@ -38,6 +48,8 @@ export interface SeoPage {
   faqs: SeoFaq[];
   related: string[];      // slugs to link in "Related tools" footer block
   sample?: { demo: string; file: string }; // one-click demo link and downloadable file
+  example?: SeoExample;
+  updated?: string; // sitemap lastmod, when newer than the site-wide date
 }
 
 const baseFaq: SeoFaq[] = [
@@ -446,6 +458,43 @@ export const seoPages: SeoPage[] = [
     description: 'Free HR dashboard template — upload an employee Excel file and instantly get headcount, attrition and diversity charts. 100% private.',
     h1: 'Free HR dashboard template',
     sample: { demo: '/?sample=hr', file: '/sample-hr-data.csv' },
+    updated: '2026-12-31',
+    example: {
+      heading: 'HR dashboard in Excel: a worked example',
+      intro: 'These figures come from our free sample HR file: a made-up list of 180 people, 26 of whom have left. Download it, or open it in the tool and check each number.',
+      image: { src: '/screenshots/hr-dashboard.webp', alt: 'HR dashboard showing headcount, average salary, average tenure, and people by department and location' },
+      table: {
+        head: ['Department', 'People in file', 'Left', 'Share left', 'Average salary', 'Average tenure (years)'],
+        rows: [
+          ['Engineering', '49', '4', '8%', '103,431', '3.0'],
+          ['Sales', '47', '11', '23%', '72,940', '3.0'],
+          ['Support', '29', '7', '24%', '50,572', '2.8'],
+          ['Operations', '19', '2', '11%', '62,753', '3.9'],
+          ['Finance', '18', '1', '6%', '84,133', '3.3'],
+          ['Marketing', '11', '1', '9%', '71,327', '2.8'],
+          ['HR', '7', '0', '0%', '72,200', '2.3'],
+        ],
+      },
+      notes: [
+        {
+          heading: 'Columns to put in your employee sheet',
+          items: [
+            'employee_id, department, location, job_level, gender',
+            'offer_date, hire_date, exit_date (leave exit_date blank for current staff)',
+            'status (Active or Left), salary, tenure_years',
+          ],
+        },
+        {
+          heading: 'What to read from it',
+          items: [
+            'Sales and Support have lost about one person in four, against 8% in Engineering.',
+            'Support also has the lowest average salary, which is worth a closer look, though one file cannot show that pay is the reason.',
+            'To get the share who left in Excel itself: =COUNTIFS(B:B,"Sales",I:I,"Left")/COUNTIF(B:B,"Sales"), with department in column B and status in column I.',
+          ],
+        },
+      ],
+      link: { href: '/?sample=hr', label: 'Open this HR dashboard' },
+    },
     intro:
       'ExcelInsight builds an HR analytics excel template and dashboard from any employee spreadsheet. Drop a file with headcount, department, hire date and attrition columns and ExcelInsight will assemble headcount by department, tenure distribution, attrition trends and diversity views — all in your browser.',
     sections: [
@@ -650,6 +699,40 @@ export const seoPages: SeoPage[] = [
     title: 'Free Online Excel Data Analysis Tool — Instant Analytics',
     description: 'Use our free online excel data analysis tool to explore and visualize your spreadsheets instantly. No formulas, no coding, fully secure.',
     h1: 'Free Online Excel Data Analysis Tool',
+    updated: '2026-12-31',
+    example: {
+      heading: 'Statistical analysis of Excel data online: a worked example',
+      intro: 'These figures come from our sample sales file: 156 orders in 9 columns. Open it in the tool and check each number.',
+      image: { src: '/screenshots/sales-insights.webp', alt: 'Insights view showing repeated values in the category, channel, region and sales rep columns' },
+      table: {
+        head: ['Column', 'Minimum', 'Maximum', 'Mean', 'Median', 'Standard deviation'],
+        rows: [
+          ['units', '1', '40', '12.65', '8', '11.08'],
+          ['unit_price', '29.02', '1,871.70', '222.20', '115.38', '323.68'],
+          ['revenue', '93.13', '20,195.04', '1,954.51', '1,146.98', '2,552.51'],
+        ],
+      },
+      notes: [
+        {
+          heading: 'What the figures say',
+          items: [
+            'Mean revenue per order (1,954.51) is well above the median (1,146.98), so a few large orders pull the average up.',
+            'Europe brought in 124,772 of 304,903 total revenue, about 41%. Latin America brought in about 5%.',
+            '5 orders have no sales rep recorded, a gap worth fixing before reporting by person.',
+          ],
+        },
+        {
+          heading: 'How to analyze your own file',
+          items: [
+            'Open an .xlsx, .xls or .csv file. The first sheet is read inside your browser.',
+            'Check minimum, maximum, mean, median and standard deviation in the column statistics.',
+            'Look at repeated values in the Insights tab, then export the dashboard to PDF.',
+            'For regression, ANOVA or hypothesis tests, use the Analysis ToolPak in Excel. This tool does not run them.',
+          ],
+        },
+      ],
+      link: { href: '/?sample=1', label: 'Analyze the sample sales data' },
+    },
     intro: 'ExcelInsight is a powerful free online excel data analysis tool that helps you understand your datasets in seconds. Perform deep analytics on any spreadsheet without writing formulas or VBA code.',
     sections: [
       {
@@ -657,7 +740,7 @@ export const seoPages: SeoPage[] = [
         body: 'Stop fighting with pivot tables. Our tool automates the analysis process by identifying data types and generating comprehensive statistical summaries and visual charts automatically.',
         bullets: [
           'Instant descriptive statistics',
-          'Automated trend and correlation detection',
+          'Automatic trend charts over date columns',
           'Easy-to-use visual interface'
         ]
       },

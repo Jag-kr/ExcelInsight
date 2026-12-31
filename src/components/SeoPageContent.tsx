@@ -5,7 +5,7 @@ import { ArrowRight, Check, ChevronRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { useI18n } from '@/lib/i18n';
-import { type SeoPage, seoPageMap, seoPagesByCategory, isIndexable } from '@/content/seo-pages';
+import { type SeoExample, type SeoPage, seoPageMap, seoPagesByCategory, isIndexable } from '@/content/seo-pages';
 import { getSeoPageTranslated, getSeoUiStrings } from '@/content/seo-i18n';
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
@@ -85,6 +85,41 @@ function CategoryNav({ ui }: { ui: ReturnType<typeof getSeoUiStrings> }) {
         ))}
       </div>
     </nav>
+  );
+}
+
+function Example({ example: e }: { example: SeoExample }) {
+  return (
+    <section className="max-w-4xl mx-auto px-6 pb-16 space-y-6">
+      <h2 className="text-2xl md:text-3xl font-bold text-foreground">{e.heading}</h2>
+      <p className="text-muted-foreground leading-relaxed">{e.intro}</p>
+      <img src={e.image.src} alt={e.image.alt} width={1280} height={806} loading="lazy" className="w-full h-auto rounded-xl border border-border" />
+      <div className="glass-card rounded-2xl overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="bg-muted/50">
+            <tr>{e.table.head.map((h) => <th key={h} className="text-left p-3 font-semibold text-foreground">{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {e.table.rows.map((row) => (
+              <tr key={row[0]} className="border-t border-border">
+                {row.map((c, i) => <td key={i} className="p-3 text-muted-foreground">{c}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {e.notes.map((n) => (
+        <div key={n.heading} className="space-y-2">
+          <h3 className="text-lg font-semibold text-foreground">{n.heading}</h3>
+          <ul className="list-disc pl-5 space-y-1 text-muted-foreground">
+            {n.items.map((i) => <li key={i} className="break-words">{i}</li>)}
+          </ul>
+        </div>
+      ))}
+      <Button asChild variant="outline">
+        <a href={e.link.href}>{e.link.label}</a>
+      </Button>
+    </section>
   );
 }
 
@@ -175,6 +210,8 @@ export function SeoPageContent({ basePage }: { basePage: SeoPage }) {
             </article>
           ))}
         </section>
+
+        {basePage.example && lang === 'en' && <Example example={basePage.example} />}
 
         {/* Comparison table — stays in English (factual data) */}
         {basePage.comparison && (

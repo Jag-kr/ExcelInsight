@@ -562,7 +562,7 @@ export const fr: Record<
         body: "Arrêtez de vous battre avec les tableaux croisés dynamiques. Notre outil automatise le processus d'analyse en identifiant les types de données et en générant automatiquement des résumés statistiques complets et des graphiques visuels.",
         bullets: [
           "Statistiques descriptives instantanées",
-          "Détection automatisée des tendances et des corrélations",
+          "Graphiques de tendance automatiques sur les colonnes de date",
           "Interface visuelle facile à utiliser",
         ],
       },
