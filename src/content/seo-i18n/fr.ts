@@ -529,7 +529,7 @@ export const fr: Record<
     sections: [
       {
         heading: "Découvrez des modèles cachés",
-        body: "Vous n'avez pas besoin d'être un data scientist pour obtenir des insights intelligents à partir de vos données. ExcelInsight analyse vos colonnes, identifiant automatiquement les valeurs récurrentes, les données manquantes et les corrélations.",
+        body: "Vous n'avez pas besoin d'être un data scientist pour obtenir des insights intelligents à partir de vos données. ExcelInsight analyse vos colonnes, identifiant automatiquement les valeurs récurrentes et les données manquantes, et proposant des nuages de points pour comparer les colonnes numériques.",
         bullets: [
           "Profilage automatique des colonnes et statistiques",
           "Mettez en évidence les valeurs manquantes et les problèmes de qualité des données",

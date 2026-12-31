@@ -625,7 +625,7 @@ export const de: Record<
     sections: [
       {
         heading: 'Verborgene Muster entdecken',
-        body: 'Sie müssen kein Data Scientist sein, um intelligente Einblicke aus Ihren Daten zu gewinnen. ExcelInsight scannt Ihre Spalten und identifiziert automatisch sich wiederholende Werte, fehlende Daten und Korrelationen.',
+        body: 'Sie müssen kein Data Scientist sein, um intelligente Einblicke aus Ihren Daten zu gewinnen. ExcelInsight scannt Ihre Spalten und identifiziert automatisch sich wiederholende Werte und fehlende Daten und schlägt Streudiagramme zum Vergleich numerischer Spalten vor.',
         bullets: [
           'Automatisches Spaltenprofiling und Statistiken',
           'Fehlende Werte und Datenqualitätsprobleme hervorheben',
