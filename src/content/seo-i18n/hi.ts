@@ -10,6 +10,9 @@ export const hiSeoUi = {
   frequentlyAskedQuestions: 'अक्सर पूछे जाने वाले सवाल',
   relatedTools: 'संबंधित टूल',
   uploadSpreadsheetFree: 'अपनी स्प्रेडशीट मुफ़्त में अपलोड करें',
+  trySampleData: 'HR सैंपल डेटा के साथ आज़माएँ',
+  downloadSampleFile: 'HR सैंपल फ़ाइल डाउनलोड करें (CSV)',
+  hrSampleNote: 'यह सैंपल 180 कर्मचारियों की एक काल्पनिक सूची है, जिसमें विभाग, स्थान, पद स्तर, लिंग, ऑफ़र, जॉइनिंग और निकास की तारीखें, स्थिति, वेतन और सेवा अवधि शामिल हैं।',
   feature: 'फ़ीचर',
   comparisons: 'तुलनाएँ',
 };

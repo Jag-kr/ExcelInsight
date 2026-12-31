@@ -7,7 +7,7 @@ import { ChartThemeSwitcher } from '@/components/ChartThemeSwitcher';
 import { useChartPalette, getChartPalette, getChartColor, getChartColorVar } from '@/lib/chart-themes';
 import { hslStringToRgb } from '@/lib/color-utils';
 import { analyzeColumns, generateChartSuggestions, mergeColumns, ColumnMeta, ChartSuggestion } from '@/lib/data-analyzer';
-import { buildDefaultDashboard } from '@/lib/build-default-dashboard';
+import { buildDefaultDashboard, buildHrBoard } from '@/lib/build-default-dashboard';
 import { buildTemplate, type TemplateId } from '@/lib/templates';
 import { GRID_COLS, presetLayout, sizeFromWidth, sortByLayout, widthForSize, type CardSize, type GridPos } from '@/lib/layout';
 import { crossDimensionOf, drillBaseOf, deriveDashboardItems, kpiCardId, kpiTitle, repeatColumnOf, retargetKpi, retargetRepeat, toChartSpec, specFromSourceKey, specForField, specTitle, type KpiSpec } from '@/lib/derive-dashboard-item';
@@ -148,6 +148,8 @@ export interface DashboardAppProps {
     ephemeral?: boolean;
     /** Date columns repaired while reading the file: announced once, below. */
     notes?: DateNote[];
+    /** A fixed starter board in place of the automatic one. */
+    board?: 'hr';
   } | null;
   /** Tears down this tree and returns the user to the landing page. */
   onClearFile: () => void;
@@ -254,7 +256,7 @@ export function DashboardApp({ initialUpload, onClearFile }: DashboardAppProps) 
       setBaseColumns(cols);
       const charts = generateChartSuggestions(newData, cols);
       setSuggestions(charts);
-      const { items } = buildDefaultDashboard(newData, cols, charts, t);
+      const { items } = initialUpload.board === 'hr' ? buildHrBoard(t) : buildDefaultDashboard(newData, cols, charts, t);
       setDashboardItems(items, { record: false }); // starter board is not undoable
       setAnalyzing(false);
 
@@ -305,7 +307,7 @@ export function DashboardApp({ initialUpload, onClearFile }: DashboardAppProps) 
   const handleResetLayout = useCallback(() => {
     // Toast Undo restores this snapshot rather than calling global undo(): the toast can outlive other edits.
     const before = dashboardItems;
-    setDashboardItems(buildDefaultDashboard(data, columns, suggestions, t).items);
+    setDashboardItems((initialUpload?.board === 'hr' ? buildHrBoard(t) : buildDefaultDashboard(data, columns, suggestions, t)).items);
     // Reset reuses card ids; a surviving selection would write its stale spec back.
     setSelectedId(null);
     setEditId(null);

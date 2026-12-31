@@ -37,6 +37,7 @@ export interface SeoPage {
   };
   faqs: SeoFaq[];
   related: string[];      // slugs to link in "Related tools" footer block
+  sample?: { demo: string; file: string }; // one-click demo link and downloadable file
 }
 
 const baseFaq: SeoFaq[] = [
@@ -444,6 +445,7 @@ export const seoPages: SeoPage[] = [
     title: 'HR Analytics Excel Template — Free People Analytics Dashboard',
     description: 'Free HR dashboard template — upload an employee Excel file and instantly get headcount, attrition and diversity charts. 100% private.',
     h1: 'Free HR dashboard template',
+    sample: { demo: '/?sample=hr', file: '/sample-hr-data.csv' },
     intro:
       'ExcelInsight builds an HR analytics excel template and dashboard from any employee spreadsheet. Drop a file with headcount, department, hire date and attrition columns and ExcelInsight will assemble headcount by department, tenure distribution, attrition trends and diversity views — all in your browser.',
     sections: [

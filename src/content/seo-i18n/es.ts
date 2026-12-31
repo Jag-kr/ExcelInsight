@@ -10,6 +10,9 @@ export const esSeoUi = {
   frequentlyAskedQuestions: 'Preguntas frecuentes',
   relatedTools: 'Herramientas relacionadas',
   uploadSpreadsheetFree: 'Sube tu hoja de cálculo — gratis',
+  trySampleData: 'Probar con datos de RR. HH. de ejemplo',
+  downloadSampleFile: 'Descargar archivo de RR. HH. de ejemplo (CSV)',
+  hrSampleNote: 'El ejemplo es una lista ficticia de 180 empleados con departamento, ubicación, nivel, género, fechas de oferta, alta y baja, estado, salario y antigüedad.',
   feature: 'Funcionalidad',
   comparisons: 'Comparativas',
 };

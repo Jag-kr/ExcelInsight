@@ -136,10 +136,23 @@ export function SeoPageContent({ basePage }: { basePage: SeoPage }) {
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Cta label={ctaLabel} />
-              <Button asChild variant="outline" size="lg">
-                <Link href="/">{ui.seeItInAction}</Link>
-              </Button>
+              {basePage.sample ? (
+                <>
+                  {/* Plain anchor: the home page reads ?sample from the URL on mount. */}
+                  <Button asChild variant="outline" size="lg">
+                    <a href={basePage.sample.demo}>{ui.trySampleData}</a>
+                  </Button>
+                  <Button asChild variant="ghost" size="lg">
+                    <a href={basePage.sample.file} download>{ui.downloadSampleFile}</a>
+                  </Button>
+                </>
+              ) : (
+                <Button asChild variant="outline" size="lg">
+                  <Link href="/">{ui.seeItInAction}</Link>
+                </Button>
+              )}
             </div>
+            {basePage.sample && <p className="text-sm text-muted-foreground max-w-3xl">{ui.hrSampleNote}</p>}
           </div>
         </section>
 

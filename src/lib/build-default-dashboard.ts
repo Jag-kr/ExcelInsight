@@ -1,7 +1,8 @@
 import type { ColumnMeta, ChartSuggestion } from '@/lib/data-analyzer';
 import type { DashboardItem } from '@/components/DashboardGrid';
 import { buildTemplate, templateIssue, templateRoles } from '@/lib/templates';
-import { computeRepeatingColumns, computeNumericInsights, computeDataQuality, kpiCardId, kpiTitle, type KpiSpec } from '@/lib/derive-dashboard-item';
+import { computeRepeatingColumns, computeNumericInsights, computeDataQuality, kpiCardId, kpiTitle, specTitle, type ChartSpec, type KpiSpec } from '@/lib/derive-dashboard-item';
+import type { ChartType } from '@/lib/chart-themes';
 
 /**
  * Seeds the dashboard the user lands on straight after an upload: the Sales
@@ -93,4 +94,34 @@ export function buildDefaultDashboard(
   }
 
   return { items };
+}
+
+/** The board behind the HR template page's demo. Column names are those of public/sample-hr-data.csv. */
+export function buildHrBoard(t: (key: any) => string): { items: DashboardItem[] } {
+  const base = { data: [], dataKeys: [] };
+  const headcount = { column: null, agg: 'count' } as const;
+  const kpis: KpiSpec[] = [
+    headcount,
+    { column: 'salary', agg: 'average' },
+    { column: 'tenure_years', agg: 'average' },
+  ];
+  const charts: [ChartType, Omit<ChartSpec, 'v' | 'measures'>, DashboardItem['size']?][] = [
+    ['horizontalBar', { dimension: 'department', sort: 'value-desc' }],
+    ['bar', { dimension: 'location', sort: 'value-desc' }],
+    ['area', { dimension: 'hire_date', grain: 'quarter' }],
+    ['bar', { dimension: 'exit_date', grain: 'quarter' }],
+    ['bar', { dimension: 'department', series: 'status', stacked: true }],
+    ['donut', { dimension: 'gender' }],
+  ];
+  return {
+    items: [
+      ...kpis.map((kpiSpec): DashboardItem => ({
+        ...base, id: kpiCardId(kpiSpec), title: kpiTitle(kpiSpec, t), type: 'bar', xKey: '', displayAs: 'kpi', kpiSpec, size: 'sm',
+      })),
+      ...charts.map(([type, rest], n): DashboardItem => {
+        const spec = { ...rest, measures: [headcount] };
+        return { ...base, id: `hr:${n}`, title: specTitle(spec, t), type, spec: { v: 2, ...spec }, size: 'md' };
+      }),
+    ],
+  };
 }
