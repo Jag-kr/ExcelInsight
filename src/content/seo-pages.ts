@@ -623,7 +623,7 @@ export const seoPages: SeoPage[] = [
     sections: [
       {
         heading: 'Discover hidden patterns',
-        body: 'You do not need to be a data scientist to get intelligent insights from your data. ExcelInsight scans your columns, identifying repeating values, missing data, and correlations automatically.',
+        body: 'You do not need to be a data scientist to get intelligent insights from your data. ExcelInsight scans your columns, identifying repeating values and missing data, and suggesting scatter plots to compare numeric columns.',
         bullets: [
           'Automatic column profiling and statistics',
           'Highlight missing values and data quality issues',

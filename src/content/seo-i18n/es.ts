@@ -624,7 +624,7 @@ export const es: Record<
     sections: [
       {
         heading: 'Descubre patrones ocultos',
-        body: 'No necesitas ser un científico de datos para obtener información inteligente de tus datos. ExcelInsight escanea tus columnas, identificando valores repetidos, datos faltantes y correlaciones automáticamente.',
+        body: 'No necesitas ser un científico de datos para obtener información inteligente de tus datos. ExcelInsight escanea tus columnas, identificando valores repetidos y datos faltantes, y sugiriendo diagramas de dispersión para comparar columnas numéricas.',
         bullets: [
           'Perfilado automático de columnas y estadísticas',
           'Resalta valores faltantes y problemas de calidad de los datos',

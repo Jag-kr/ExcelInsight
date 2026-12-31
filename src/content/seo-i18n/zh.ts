@@ -437,7 +437,7 @@ export const zh: Record<string, {
     sections: [
       {
         heading: '发现隐藏模式',
-        body: '您无需成为数据科学家即可从数据中获得智能洞察。ExcelInsight 会扫描您的列，自动识别重复值、缺失数据和相关性。',
+        body: '您无需成为数据科学家即可从数据中获得智能洞察。ExcelInsight 会扫描您的列，自动识别重复值和缺失数据，并建议用散点图比较数值列。',
         bullets: [
           '自动列分析与统计',
           '突出显示缺失值和数据质量问题',
