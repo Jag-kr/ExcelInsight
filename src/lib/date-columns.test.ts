@@ -54,7 +54,7 @@ describe('serial / yyyymmdd number columns', () => {
 
   it('still converts a hinted column with blanks and stray text', () => {
     const { rows } = xlsx([['OrderDate', 'x'], [45386, 1], [null, 2], [45390, 3], [null, 4], [45391, 5]]);
-    expect(rows.map(r => r.OrderDate)).toEqual(['2024-04-04', undefined, '2024-04-08', undefined, '2024-04-09']);
+    expect(rows.map(r => r.OrderDate)).toEqual(['2024-04-04', null, '2024-04-08', null, '2024-04-09']);
     // Text in a minority of cells stays as it is.
     const mixed = Array.from({ length: 19 }, () => [45386]).concat([['n/a'] as never]);
     const r2 = xlsx([['Date'], ...mixed]).rows;
