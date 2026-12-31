@@ -30,4 +30,18 @@ describe('readFirstSheet', () => {
     expect(rows.map(r => r.Amount)).toEqual([3, 4.5]);
     expect(rows.map(r => r.Share)).toEqual([0.5, 0.25]);
   });
+
+  it('keeps every column when the first row has blank cells, without counting blanks as 0', () => {
+    const csv = new TextEncoder().encode('Name,Exit,Bonus,\nAda,,,\n\nBo,2025-01-15,10,\nCy,,20,');
+    const { rows } = readFirstSheet(XLSX, csv, true);
+    expect(rows).toHaveLength(3);
+    const columns = analyzeColumns(rows);
+    expect(columns.map(c => c.name)).toEqual(['Name', 'Exit', 'Bonus']);
+    expect(columns[2]).toMatchObject({ nullCount: 1, stats: { min: 10, mean: 15 } });
+  });
+
+  it('keeps a headerless column that has data', () => {
+    const { rows } = readFirstSheet(XLSX, xlsxBytes([['A', null], [1, null], [2, 'x']]), false);
+    expect(Object.keys(rows[0])).toEqual(['A', '__EMPTY']);
+  });
 });

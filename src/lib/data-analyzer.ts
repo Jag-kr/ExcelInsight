@@ -117,11 +117,20 @@ export function readFirstSheet(XLSX: typeof import('xlsx'), data: Uint8Array, is
   const sheet = workbook.Sheets[sheetName];
   const rawSheet = isText ? XLSX.read(data, { type: 'array', raw: true }).Sheets[sheetName] : undefined;
   normalizeDateCells(sheet, XLSX.SSF, rawSheet);
-  const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet);
+  // defval gives every row every column: without it a blank cell has no key, and
+  // a column blank in the first row vanishes (column names come from data[0]).
+  const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(sheet, { defval: null });
+  // defval also materialises headerless columns (trailing commas, styled cells); drop the empty ones.
+  for (const key of Object.keys(rows[0] ?? {})) {
+    if (/^__EMPTY(_\d+)?$/.test(key) && rows.every(r => r[key] === null)) rows.forEach(r => delete r[key]);
+  }
   // Column-level repairs (Excel serial numbers, day-first text); `notes` says what changed.
   const notes = normalizeDateColumns(rows, { date1904: !!workbook.Workbook?.WBProps?.date1904 });
   return { rows, sheetName, skipped, notes };
 }
+
+/** Number() that keeps blank cells out: Number(null) and Number('') are 0. */
+const toNumber = (v: unknown) => (v === null || v === '' ? NaN : Number(v));
 
 function detectColumnType(values: any[], colName: string): ColumnType {
   const nonNull = values.filter(v => v !== null && v !== undefined && v !== '');
@@ -239,7 +248,7 @@ export function generateChartSuggestions(data: Record<string, any>[], columns: C
       data.forEach(row => {
         const key = bucketDate(row[dateCol.name], 'month');
         if (key === null) return;
-        const val = Number(row[num.name]);
+        const val = toNumber(row[num.name]);
         if (isNaN(val)) return;
         const b = buckets.get(key) ?? { sum: 0, count: 0 };
         b.sum += val;
@@ -321,7 +330,7 @@ export function generateChartSuggestions(data: Record<string, any>[], columns: C
         const grouped: Record<string, { sum: number; count: number }> = {};
         data.forEach(row => {
           const key = String(row[cat.name] ?? 'Unknown');
-          const val = Number(row[num.name]);
+          const val = toNumber(row[num.name]);
           if (!isNaN(val)) {
             if (!grouped[key]) grouped[key] = { sum: 0, count: 0 };
             grouped[key].sum += val;
@@ -361,11 +370,11 @@ export function generateChartSuggestions(data: Record<string, any>[], columns: C
       const xCol = numericCols[i];
       const yCol = numericCols[i + 1];
       const scatterData = data
-        .filter(row => !isNaN(Number(row[xCol.name])) && !isNaN(Number(row[yCol.name])))
+        .filter(row => !isNaN(toNumber(row[xCol.name])) && !isNaN(toNumber(row[yCol.name])))
         .slice(0, 200)
         .map(row => ({
-          [xCol.name]: Number(row[xCol.name]),
-          [yCol.name]: Number(row[yCol.name]),
+          [xCol.name]: toNumber(row[xCol.name]),
+          [yCol.name]: toNumber(row[yCol.name]),
         }));
 
       if (scatterData.length >= 5) {
@@ -391,7 +400,7 @@ export function generateChartSuggestions(data: Record<string, any>[], columns: C
     const grouped: Record<string, number> = {};
     data.forEach(row => {
       const key = String(row[cat.name] ?? '');
-      const val = Number(row[num.name]);
+      const val = toNumber(row[num.name]);
       if (!isNaN(val) && key) grouped[key] = (grouped[key] || 0) + val;
     });
     const topData = Object.entries(grouped)
