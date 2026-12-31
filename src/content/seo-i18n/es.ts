@@ -663,7 +663,7 @@ export const es: Record<
         body: 'Deja de pelear con tablas dinámicas. Nuestra herramienta automatiza el proceso de análisis identificando tipos de datos y generando resúmenes estadísticos completos y gráficos visuales automáticamente.',
         bullets: [
           'Estadísticas descriptivas al instante',
-          'Detección automatizada de tendencias y correlaciones',
+          'Gráficos de tendencia automáticos sobre columnas de fecha',
           'Interfaz visual fácil de usar',
         ],
       },

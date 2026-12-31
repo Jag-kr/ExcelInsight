@@ -664,7 +664,7 @@ export const de: Record<
         body: 'Hören Sie auf, mit Pivot-Tabellen zu kämpfen. Unser Tool automatisiert den Analyseprozess, indem es Datentypen identifiziert und automatisch umfassende statistische Zusammenfassungen und visuelle Diagramme generiert.',
         bullets: [
           'Sofortige deskriptive Statistiken',
-          'Automatisierte Trend- und Korrelationserkennung',
+          'Automatische Trenddiagramme über Datumsspalten',
           'Einfach zu bedienende visuelle Benutzeroberfläche',
         ],
       },

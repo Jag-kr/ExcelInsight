@@ -50,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const seoRoutes: MetadataRoute.Sitemap = indexableSeoPages.map((page) => ({
     url: `${SITE_URL}/${page.slug}/`,
-    lastModified: LAST_MODIFIED,
+    lastModified: page.updated ? new Date(page.updated) : LAST_MODIFIED,
     changeFrequency: 'monthly',
     priority: 0.8,
   }));
